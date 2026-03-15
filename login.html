@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirchi | Admin Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Mirchi home">
+        <span class="brand-mark">M</span>
+        <span class="brand-text">
+          <strong>Mirchi</strong>
+          <span data-i18n="loginTitle">Admin Login</span>
+        </span>
+      </a>
+
+    </header>
+
+    <main class="login-page">
+      <section class="login-card">
+        <p class="eyebrow" data-i18n="loginTitle">Admin Login</p>
+        <h1 data-i18n="loginTitle">Admin Login</h1>
+        <p class="section-copy" data-i18n="loginSubtitle">Sign in to manage Mirchi's menu and translations.</p>
+        <form id="login-form" class="login-form">
+          <label><span data-i18n="usernameLabel">Username</span><input id="username" type="text" data-i18n-placeholder="usernameLabel" placeholder="Username" required></label>
+          <label><span data-i18n="passwordLabel">Password</span><input id="password" type="password" data-i18n-placeholder="passwordLabel" placeholder="Password" required></label>
+          <button class="button button-primary" type="submit" data-i18n="loginButton">Sign In</button>
+          <p class="form-error" id="login-error"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app-client.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

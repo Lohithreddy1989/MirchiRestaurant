@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirchi | Indian Cuisine</title>
+  <meta name="description" content="Mirchi is a full-stack Indian restaurant website with live menu management, admin login, and language switching.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Mirchi home">
+        <span class="brand-mark">M</span>
+        <span class="brand-text">
+          <strong>Mirchi</strong>
+          <span data-i18n="brandTagline">Indian Cuisine</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#menu" data-i18n="navMenu">Menu</a>
+        <a href="#story" data-i18n="navAbout">About</a>
+        <a href="#visit" data-i18n="navVisit">Visit</a>
+        <a href="#reserve" data-i18n="navReserve">Reserve</a>
+      </nav>
+
+      <div class="language-switcher">
+        <label for="site-language" data-i18n="languageLabel">Language</label>
+        <select id="site-language" class="language-select">
+          <option value="es">Spanish</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow">Indian spices. Tandoor warmth. Everyday comfort.</p>
+          <h1 data-i18n="heroTitle">Mirchi brings bold Indian flavors to the table.</h1>
+          <p class="hero-text" data-i18n="heroBody">From quick bites and street-style starters to rich curries, breads, rice dishes, and refreshing drinks, Mirchi is designed to feel vibrant, welcoming, and full of flavor.</p>
+
+          <div class="hero-scroll" data-reveal>
+            <span class="hero-scroll-label">Epic Feast</span>
+            <p>Smoke from the royal hearth, spice from the old routes, and a dining room staged like a legend.</p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#reserve" data-i18n="primaryCta">Book a Table</a>
+            <a class="button button-secondary" href="#menu" data-i18n="secondaryCta">See the Menu</a>
+          </div>
+          <ul class="hero-stats" aria-label="Restaurant highlights">
+            <li><strong data-i18n="statOneValue">8</strong><span data-i18n="statOneLabel">menu sections</span></li>
+            <li><strong data-i18n="statTwoValue">Indian</strong><span data-i18n="statTwoLabel">comfort cuisine</span></li>
+            <li><strong data-i18n="statThreeValue">Live Data</strong><span data-i18n="statThreeLabel">database-backed menu</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="epic-frame epic-frame-wheel"></div>
+          <div class="epic-frame epic-frame-archer"></div>
+          <div class="epic-frame epic-frame-feast"></div>
+          <div class="plate-card plate-card-main" data-depth="12">
+            <span class="plate-tag">Kurukshetra Fire</span>
+            <h2>Paneer Tikka</h2>
+            <p>Smoke, yogurt, ginger, red chili, and flame-char built like a ceremonial offering.</p>
+          </div>
+          <div class="plate-card plate-card-accent" data-depth="20">
+            <span>Epic pour</span>
+            <strong>Masala Chai</strong>
+          </div>
+          <div class="hero-badge hero-badge-bottom">India in Spice</div>
+          <div class="hero-feast-copy" data-depth="8">
+            <span>Royal Feast</span>
+            <strong>Char, saffron, cardamom, mint</strong>
+          </div>
+          <div class="hero-sigil" aria-hidden="true"></div>
+          <div class="hero-embers" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="glow glow-1"></div>
+          <div class="glow glow-2"></div>
+        </div>
+      </section>
+
+      <section class="feature-strip" aria-label="Highlights">
+        <article data-reveal>
+          <span>01</span>
+          <h3 data-i18n="featureOneTitle">Freshly prepared</h3>
+          <p data-i18n="featureOneBody">Classic Indian dishes cooked with layered spices and comforting textures.</p>
+        </article>
+        <article data-reveal>
+          <span>02</span>
+          <h3 data-i18n="featureTwoTitle">Menu by section</h3>
+          <p data-i18n="featureTwoBody">Quickly browse starters, curries, breads, rice, and drinks in organized groups.</p>
+        </article>
+        <article data-reveal>
+          <span>03</span>
+          <h3 data-i18n="featureThreeTitle">Admin managed</h3>
+          <p data-i18n="featureThreeBody">Update dishes from the admin area with secure login and real database storage.</p>
+        </article>
+      </section>
+
+      <section class="feast-section">
+        <div class="section-heading">
+          <p class="eyebrow">Epic Feast</p>
+          <h2>A landing page shaped like an invitation to a royal Indian banquet.</h2>
+          <p class="section-copy">This experience now opens like a ceremonial entrance: glowing textures, symbolic forms, layered motion, and a feast narrative built around Mirchi's spice-forward identity.</p>
+        </div>
+
+        <div class="feast-grid">
+          <article class="feast-card feast-card-platter" data-reveal>
+            <span class="feast-card-tag">Fire & Feast</span>
+            <h3>Flame-led starters</h3>
+            <p>Tandoor smoke, yogurt marinades, chili heat, and grill-char build the first act of the meal.</p>
+          </article>
+          <article class="feast-card feast-card-court" data-reveal>
+            <span class="feast-card-tag">Courtly Comfort</span>
+            <h3>Curries with depth</h3>
+            <p>Creamy gravies, roasted spice bases, butter, tomato, fenugreek, and slow-simmered richness.</p>
+          </article>
+          <article class="feast-card feast-card-ritual" data-reveal>
+            <span class="feast-card-tag">Ritual Finish</span>
+            <h3>Bread, rice, and chai</h3>
+            <p>Soft naan, saffron rice, cooling lassi, and masala chai complete the feast with warmth.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="menu-section" id="menu">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="menuEyebrow">Menu</p>
+          <h2 data-i18n="menuTitle">Explore Mirchi's menu, from quick bites to rich curries and breads.</h2>
+          <p class="section-copy" data-i18n="menuBody">This menu now loads from the database. Use the admin portal to add, edit, remove, or translate dishes.</p>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="menu-slider-controls" aria-label="Menu slider controls">
+            <button class="menu-slider-button" id="menu-prev" type="button" aria-label="Previous menu category">Prev</button>
+            <div class="menu-slider-status" id="menu-slider-status">1 / 1</div>
+            <button class="menu-slider-button" id="menu-next" type="button" aria-label="Next menu category">Next</button>
+          </div>
+        </div>
+
+        <div class="menu-slider-shell">
+          <div class="menu-sections" id="menu-sections"></div>
+        </div>
+      </section>
+
+      <section class="story-section" id="story">
+        <div class="story-copy">
+          <p class="eyebrow" data-i18n="aboutEyebrow">About Mirchi</p>
+          <h2 data-i18n="aboutTitle">Built around the warmth, spice, and variety of Indian cuisine.</h2>
+          <p data-i18n="aboutBodyOne">Mirchi celebrates the dishes people come back for again and again: crispy starters, creamy curries, fragrant rice, fresh breads, and drinks that round out the meal.</p>
+          <p data-i18n="aboutBodyTwo">This version includes a real admin system, login-protected menu management, and language switching for a broader audience.</p>
+        </div>
+
+        <aside class="story-panel">
+          <p class="panel-title" data-i18n="panelTitle">What this version includes</p>
+          <ul>
+            <li data-i18n="panelItemOne">Restaurant homepage with live menu data</li>
+            <li data-i18n="panelItemTwo">Admin login and editable database records</li>
+            <li data-i18n="panelItemThree">English and Spanish language switching</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="heritage-section">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="heritageEyebrow">India Through Time</p>
+          <h2 data-i18n="heritageTitle">A quick journey through the history behind the flavors.</h2>
+          <p class="section-copy" data-i18n="heritageIntro">From ancient grain cultures and temple kitchens to imperial spice networks and regional royal courts, Indian cuisine evolved through trade, ritual, migration, and memory.</p>
+        </div>
+
+        <div class="heritage-grid">
+          <article class="heritage-card" data-reveal>
+            <span class="heritage-step">I</span>
+            <h3 data-i18n="heritageOneTitle">Ancient hearths</h3>
+            <p data-i18n="heritageOneBody">Early cooking traditions centered on grains, lentils, clarified butter, clay vessels, and fire.</p>
+          </article>
+          <article class="heritage-card" data-reveal>
+            <span class="heritage-step">II</span>
+            <h3 data-i18n="heritageTwoTitle">Royal kitchens</h3>
+            <p data-i18n="heritageTwoBody">Kingdoms and courts refined layered gravies, ceremonial feasts, fragrance, and hospitality.</p>
+          </article>
+          <article class="heritage-card" data-reveal>
+            <span class="heritage-step">III</span>
+            <h3 data-i18n="heritageThreeTitle">Living spice routes</h3>
+            <p data-i18n="heritageThreeBody">Pepper, cardamom, cloves, saffron, and chili shaped global trade and regional identity.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="epic-section">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="epicEyebrow">Mahabharath Echoes</p>
+          <h2 data-i18n="epicTitle">Design motifs drawn from one of India's greatest epics.</h2>
+        </div>
+
+        <div class="epic-grid">
+          <article class="epic-card epic-card-wheel" data-reveal>
+            <div class="epic-overlay"></div>
+            <p data-i18n="epicCardOne">Chariot wheel patterns symbolizing movement, duty, and destiny.</p>
+          </article>
+          <article class="epic-card epic-card-archer" data-reveal>
+            <div class="epic-overlay"></div>
+            <p data-i18n="epicCardTwo">Archer and horizon compositions that suggest tension, focus, and legend.</p>
+          </article>
+          <article class="epic-card epic-card-palace" data-reveal>
+            <div class="epic-overlay"></div>
+            <p data-i18n="epicCardThree">Temple arches and firelit tones that turn the meal into an occasion.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="visit-section" id="visit">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="visitEyebrow">Visit us</p>
+          <h2 data-i18n="visitTitle">Great food, warm service, and a menu you can keep evolving.</h2>
+        </div>
+
+        <div class="visit-grid">
+          <article class="visit-card">
+            <p class="visit-label" data-i18n="hoursLabel">Hours</p>
+            <ul class="hours-list" id="hours-list">
+              <li data-day="Tuesday"><span>Tuesday</span><strong>11am - 10pm</strong></li>
+              <li data-day="Wednesday"><span>Wednesday</span><strong>11am - 10pm</strong></li>
+              <li data-day="Thursday"><span>Thursday</span><strong>11am - 10pm</strong></li>
+              <li data-day="Friday"><span>Friday</span><strong>11am - 11pm</strong></li>
+              <li data-day="Saturday"><span>Saturday</span><strong>11am - 11pm</strong></li>
+              <li data-day="Sunday"><span>Sunday</span><strong>11am - 9pm</strong></li>
+              <li data-day="Monday"><span>Monday</span><strong>Closed</strong></li>
+            </ul>
+          </article>
+
+          <article class="visit-card">
+            <p class="visit-label" data-i18n="locationLabel">Location</p>
+            <p data-i18n-lines="locationBody">123 Spice Street<br>Downtown District<br>Your City, ST 00000</p>
+            <a href="#reserve" class="inline-link" data-i18n="reserveLink">Reserve a table</a>
+          </article>
+
+          <article class="visit-card">
+            <p class="visit-label" data-i18n="contactLabel">Contact</p>
+            <p data-i18n-lines="contactBody">(000) 000-0000<br>hello@mirchirestaurant.com</p>
+            <p data-i18n="contactNote">Dine-in, takeout, and family meals available.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="testimonial-section">
+        <article class="quote-card">
+          <p class="quote-mark">"</p>
+          <p class="quote-text" data-i18n="quoteText">The menu feels broad and comforting, and every dish category is easy to explore. It already feels like a real restaurant website instead of a placeholder.</p>
+          <p class="quote-author" data-i18n="quoteAuthor">Mirchi preview</p>
+        </article>
+      </section>
+
+      <section class="reserve-section" id="reserve">
+        <div class="reserve-copy">
+          <p class="eyebrow" data-i18n="reserveEyebrow">Reserve</p>
+          <h2 data-i18n="reserveTitle">Plan your next meal at Mirchi.</h2>
+          <p data-i18n="reserveBody">Use this section now as a polished placeholder, and we can later connect it to a real booking tool, WhatsApp link, or online ordering flow.</p>
+        </div>
+
+        <form class="reserve-form">
+          <label><span data-i18n="formName">Name</span><input type="text" data-i18n-placeholder="formName" placeholder="Name"></label>
+          <label><span data-i18n="formEmail">Email</span><input type="email" data-i18n-placeholder="formEmail" placeholder="Email"></label>
+          <label><span data-i18n="formParty">Party size</span><select><option>2 guests</option><option>4 guests</option><option>6 guests</option><option>8+ guests</option></select></label>
+          <label><span data-i18n="formDate">Preferred date</span><input type="date"></label>
+          <button class="button button-primary" type="button" data-i18n="formSubmit">Request Reservation</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app-client.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

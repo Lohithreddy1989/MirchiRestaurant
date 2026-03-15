@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirchi Admin | Menu Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Mirchi home">
+        <span class="brand-mark">M</span>
+        <span class="brand-text">
+          <strong>Mirchi</strong>
+          <span data-i18n="navAdmin">Admin</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/" data-i18n="adminViewSite">View Website</a>
+        <button id="logout-button" class="nav-button" type="button" data-i18n="logout">Logout</button>
+      </nav>
+
+    </header>
+
+    <main class="admin-page">
+      <section class="admin-hero">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="adminHeroEyebrow">Admin panel</p>
+          <h1 data-i18n="adminHeroTitle">Manage Mirchi's menu from one place.</h1>
+          <p class="section-copy" data-i18n="adminHeroBody">Add dishes, update names and prices, move items between sections, translate them, or remove anything you no longer serve.</p>
+        </div>
+
+        <div class="admin-actions">
+          <button class="button button-secondary" id="reset-menu" type="button" data-i18n="adminReset">Reset Starter Menu</button>
+          <a class="button button-primary" href="/" data-i18n="adminViewSite">View Website</a>
+        </div>
+      </section>
+
+      <section class="admin-layout">
+        <section class="admin-card">
+          <div class="admin-card-header">
+            <p class="eyebrow" data-i18n="adminEditorEyebrow">Dish editor</p>
+            <h2 id="form-title" data-i18n="adminEditorTitle">Add a menu item</h2>
+          </div>
+
+          <form class="admin-form" id="menu-form">
+            <input id="item-id" type="hidden">
+            <label><span data-i18n="dishName">Dish name</span><input id="item-name-en" type="text" data-i18n-placeholder="dishName" placeholder="Dish name" required></label>
+            <label><span data-i18n="dishNameEs">Dish name (Spanish)</span><input id="item-name-es" type="text" data-i18n-placeholder="dishNameEs" placeholder="Dish name (Spanish)"></label>
+            <label><span data-i18n="categoryLabel">Category</span><select id="item-category" required></select></label>
+            <label><span data-i18n="priceLabel">Price</span><input id="item-price" type="text" data-i18n-placeholder="priceLabel" placeholder="Price" required></label>
+            <label class="admin-form-wide"><span data-i18n="descriptionLabel">Description</span><textarea id="item-description-en" rows="4" data-i18n-placeholder="descriptionLabel" placeholder="Description"></textarea></label>
+            <label class="admin-form-wide"><span data-i18n="descriptionEsLabel">Description (Spanish)</span><textarea id="item-description-es" rows="4" data-i18n-placeholder="descriptionEsLabel" placeholder="Description (Spanish)"></textarea></label>
+            <div class="form-actions admin-form-wide">
+              <button class="button button-primary" type="submit" data-i18n="saveItem">Save Item</button>
+              <button class="button button-secondary" id="cancel-edit" type="button" data-i18n="cancelEdit">Cancel Edit</button>
+            </div>
+            <p class="form-error" id="admin-error"></p>
+          </form>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-header">
+            <p class="eyebrow" data-i18n="adminListEyebrow">Current menu</p>
+            <h2 data-i18n="adminListTitle">All menu items</h2>
+          </div>
+          <div class="admin-list" id="menu-admin-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app-client.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
