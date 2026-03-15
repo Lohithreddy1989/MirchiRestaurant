@@ -1,20 +1,103 @@
 const express = require("express");
 const session = require("express-session");
+const SQLiteStore = require("connect-sqlite3")(session);
 const bcrypt = require("bcryptjs");
 const sqlite3 = require("sqlite3").verbose();
 const path = require("path");
 const fs = require("fs");
 
-const app = express();
-const port = process.env.PORT || 3000;
-const dbDir = path.join(__dirname, "data");
-const dbPath = path.join(dbDir, "mirchi.db");
+function normalizeLanguage(language) {
+  return language === "es" ? "es" : "en";
+}
 
-if (!fs.existsSync(dbDir)) {
-  fs.mkdirSync(dbDir, { recursive: true });
+function isTruthyEnv(value) {
+  return ["1", "true", "yes", "on"].includes(String(value || "").toLowerCase());
+}
+
+function hasConfiguredValue(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+const app = express();
+const host = process.env.HOST || "0.0.0.0";
+const port = Number(process.env.PORT || 3000);
+const dataDir = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.join(__dirname, "data");
+const dbPath = process.env.SQLITE_DB_PATH
+  ? path.resolve(process.env.SQLITE_DB_PATH)
+  : path.join(dataDir, "mirchi.db");
+const sessionDbPath = process.env.SESSION_DB_PATH
+  ? path.resolve(process.env.SESSION_DB_PATH)
+  : path.join(dataDir, "sessions.db");
+const defaultPublicLanguage = normalizeLanguage(process.env.DEFAULT_LANGUAGE || "es");
+const defaultAdminLanguage = "en";
+const sessionSecret = process.env.SESSION_SECRET || "mirchi-dev-secret-change-me";
+const adminUsername = process.env.ADMIN_USERNAME || "admin";
+const adminPassword = process.env.ADMIN_PASSWORD || "Mirchi@123";
+const adminDisplayName = process.env.ADMIN_DISPLAY_NAME || "Mirchi Admin";
+const trustProxy = isTruthyEnv(process.env.TRUST_PROXY);
+const secureCookie = isTruthyEnv(process.env.SESSION_COOKIE_SECURE);
+
+function validateConfiguration() {
+  if (process.env.NODE_ENV !== "production") {
+    return;
+  }
+
+  const errors = [];
+  const warnings = [];
+
+  if (!hasConfiguredValue(process.env.SESSION_SECRET)) {
+    errors.push("SESSION_SECRET must be set in production.");
+  }
+
+  if (!hasConfiguredValue(process.env.ADMIN_USERNAME)) {
+    errors.push("ADMIN_USERNAME must be set in production.");
+  }
+
+  if (!hasConfiguredValue(process.env.ADMIN_PASSWORD)) {
+    errors.push("ADMIN_PASSWORD must be set in production.");
+  }
+
+  if (!trustProxy) {
+    warnings.push("TRUST_PROXY should be true when the app is behind Azure Container Apps ingress.");
+  }
+
+  if (!secureCookie) {
+    warnings.push("SESSION_COOKIE_SECURE should be true for HTTPS deployments.");
+  }
+
+  if (errors.length > 0) {
+    throw new Error(`Invalid production configuration:\n- ${errors.join("\n- ")}`);
+  }
+
+  warnings.forEach((warning) => {
+    console.warn(`Config warning: ${warning}`);
+  });
+}
+
+validateConfiguration();
+
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
+}
+
+const dbDirectory = path.dirname(dbPath);
+const sessionDbDirectory = path.dirname(sessionDbPath);
+
+if (!fs.existsSync(dbDirectory)) {
+  fs.mkdirSync(dbDirectory, { recursive: true });
+}
+
+if (!fs.existsSync(sessionDbDirectory)) {
+  fs.mkdirSync(sessionDbDirectory, { recursive: true });
 }
 
 const db = new sqlite3.Database(dbPath);
+
+if (trustProxy) {
+  app.set("trust proxy", 1);
+}
 
 const categories = [
   { key: "quick-bites", en: "Quick Bites", es: "Bocados Rapidos" },
@@ -289,6 +372,28 @@ function all(sql, params = []) {
   });
 }
 
+async function syncAdminUser() {
+  const existingAdmin = await get("SELECT * FROM users WHERE username = ?", [adminUsername]);
+
+  if (!existingAdmin) {
+    await run(
+      "INSERT INTO users (username, password_hash, display_name) VALUES (?, ?, ?)",
+      [adminUsername, bcrypt.hashSync(adminPassword, 10), adminDisplayName]
+    );
+    return;
+  }
+
+  const hasSamePassword = bcrypt.compareSync(adminPassword, existingAdmin.password_hash);
+  const hasSameDisplayName = existingAdmin.display_name === adminDisplayName;
+
+  if (!hasSamePassword || !hasSameDisplayName) {
+    await run(
+      "UPDATE users SET password_hash = ?, display_name = ? WHERE id = ?",
+      [bcrypt.hashSync(adminPassword, 10), adminDisplayName, existingAdmin.id]
+    );
+  }
+}
+
 async function initializeDatabase() {
   await run("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, display_name TEXT NOT NULL)");
   await run("CREATE TABLE IF NOT EXISTS menu_items (id INTEGER PRIMARY KEY AUTOINCREMENT, category_key TEXT NOT NULL, name_en TEXT NOT NULL, name_hi TEXT, price TEXT NOT NULL, description_en TEXT, description_hi TEXT, position INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)");
@@ -297,10 +402,7 @@ async function initializeDatabase() {
   await run("UPDATE menu_items SET name_es = COALESCE(name_es, name_hi)").catch(() => {});
   await run("UPDATE menu_items SET description_es = COALESCE(description_es, description_hi)").catch(() => {});
 
-  const adminUser = await get("SELECT * FROM users WHERE username = ?", ["admin"]);
-  if (!adminUser) {
-    await run("INSERT INTO users (username, password_hash, display_name) VALUES (?, ?, ?)", ["admin", bcrypt.hashSync("Mirchi@123", 10), "Mirchi Admin"]);
-  }
+  await syncAdminUser();
 
   const menuCount = await get("SELECT COUNT(*) AS count FROM menu_items");
   if (!menuCount || menuCount.count === 0) {
@@ -310,10 +412,6 @@ async function initializeDatabase() {
       position += 1;
     }
   }
-}
-
-function normalizeLanguage(language) {
-  return language === "es" ? "es" : "en";
 }
 
 function getText(language) {
@@ -347,15 +445,24 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(
   session({
-    secret: "mirchi-secret-key",
+    store: new SQLiteStore({
+      db: path.basename(sessionDbPath),
+      dir: sessionDbDirectory
+    }),
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
-    cookie: { httpOnly: true, sameSite: "lax", maxAge: 1000 * 60 * 60 * 8 }
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: secureCookie,
+      maxAge: 1000 * 60 * 60 * 8
+    }
   })
 );
 
 app.use((req, res, next) => {
-  const nextLanguage = normalizeLanguage(req.query.lang || req.session.language || "es");
+  const nextLanguage = normalizeLanguage(req.query.lang || req.session.language || defaultPublicLanguage);
   req.session.language = nextLanguage;
   next();
 });
@@ -363,7 +470,7 @@ app.use((req, res, next) => {
 app.use(express.static(__dirname));
 
 app.get("/api/bootstrap", async (req, res) => {
-  const language = normalizeLanguage(req.query.lang || req.session.language || "es");
+  const language = normalizeLanguage(req.query.lang || req.session.language || defaultPublicLanguage);
   const rows = await all("SELECT * FROM menu_items ORDER BY category_key, position, id");
   res.json({
     language,
@@ -377,7 +484,7 @@ app.get("/api/bootstrap", async (req, res) => {
 });
 
 app.get("/api/admin/bootstrap", requireAuth, async (req, res) => {
-  const language = normalizeLanguage(req.query.lang || req.session.language || "en");
+  const language = normalizeLanguage(req.query.lang || req.session.language || defaultAdminLanguage);
   const rows = await all("SELECT * FROM menu_items ORDER BY category_key, position, id");
   res.json({
     language,
@@ -469,8 +576,10 @@ app.get("/health", (req, res) => {
 
 initializeDatabase()
   .then(() => {
-    app.listen(port, "127.0.0.1", () => {
-      console.log(`Mirchi app running at http://127.0.0.1:${port}`);
+    app.listen(port, host, () => {
+      console.log(`Mirchi app running at http://${host}:${port}`);
+      console.log(`Using SQLite database at ${dbPath}`);
+      console.log(`Using session store at ${sessionDbPath}`);
     });
   })
   .catch((error) => {
